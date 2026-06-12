@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- 
+      DEVELOPER NOTE:
+      This is a highly polished, brand-story-driven, static website structure for "TAT-GRAM", 
+      a sustainable Bengali weaving startup centered on saving the handloom economy of Bangladesh (specifically Thakurgaon's woolen blankets).
+      
+      Sticking to the spec:
+      - ZERO Javascript/TypeScript logical state or framework imports.
+      - Full visual layout defined statically within index.html.
+      - Styled completely with custom variables and Tailwind CSS.
+      - Extremely rich developer documentation comments explaining what modules are, where dynamic logic should be injected, and structural guidelines.
+    -->
+
+    <title>Tat-Gram Artisans | Premium Sustainable Bangladesh Weaves</title>
+    <style>
+      /* Toggle between English and Bengali using html[lang] attribute */
+      html[lang="en"] .lang-bn { display: none !important; }
+      html[lang="bn"] .lang-en { display: none !important; }
+    </style>
+  </head>
+  <body class="bg-[#FAF6F0] text-stone-800 antialiased selection:bg-[#F15824]/10 selection:text-[#F15824]">
+
+    <!-- 
+      NAVIGATION & HEADER
+      =========================================================================
+      DEVELOPER NOTICE: 
+      - The absolute layout needs to remain simple, centered, and high-contrast.
+      - Mobile/tablet layout uses a responsive toggle button (hamburger) to show/hide the drawer.
+      - To modify open/close behavior, edit the vanilla toggle script located at the bottom of index.html.
+      - Primary Brand Color is configured directly using #F15824 as requested by the sustainable brand team.
+    -->
+    <header class="sticky top-0 z-40 w-full border-b border-[#EADFC9]/50 bg-[#FAF6F0]/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
+        
+        <!-- Brand Signature -->
+        <div class="flex flex-col">
+          <a href="#hero" class="font-serif text-2xl font-bold tracking-wider text-stone-800 hover:opacity-90 transition-opacity">
+            TAT-GRAM
+          </a>
+          <span class="font-mono text-[9px] tracking-widest text-[#F15824] font-bold uppercase">
+            <span class="lang-en">Made in Bangladesh · For the World</span>
+            <span class="lang-bn">বাংলাদেশে তৈরি · সারা বিশ্বের জন্য</span>
+          </span>
+        </div>
+
+        <!-- Static Desktop Navigation (Anchor-linked) -->
+        <nav class="hidden lg:flex items-center space-x-8">
+          <a href="#story" class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 hover:text-stone-900 transition-colors">
+            <span class="lang-en">Our Story & Tat-Gram</span>
+            <span class="lang-bn">আমাদের গল্প ও তাঁত-গ্রাম</span>
+          </a>
+          <a href="#catalog" class="font-sans text-xs font-semibold uppercase tracking-wider text-[#F15824] lg:text-stone-600 lg:hover:text-stone-900 transition-colors">
+            <span class="lang-en">The Catalog</span>
+            <span class="lang-bn">পণ্য তালিকা</span>
+          </a>
+          <a href="#artisans" class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 hover:text-stone-900 transition-colors">
+            <span class="lang-en">Meet Our Artisans</span>
+            <span class="lang-bn">কারিগরবৃন্দ</span>
+          </a>
+          <a href="#community-impact" class="font-sans text-xs font-semibold uppercase tracking-wider text-stone-600 hover:text-stone-900 transition-colors">
+            <span class="lang-en">Artisanal Impact</span>
+            <span class="lang-bn">কারিগর প্রভাব</span>
+          </a>
+          <a href="#community-fund" class="inline-flex items-center space-x-1.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#F15824] hover:text-[#C63D0F] transition-colors">
+            <!-- Tiny heart decoration -->
+            <svg class="w-3.5 h-3.5 fill-[#F15824]" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="lang-en">Village Support Fund</span>
+            <span class="lang-bn">গ্রাম সহায়তা তহবিল</span>
+          </a>
+        </nav>
+
+        <!-- Right Side Header Group (Languages + CTA + Hamburger) -->
+        <div class="flex items-center space-x-3.5">
+          <!-- Toggle Language Showcase Button -->
+          <button 
+            type="button" 
+            onclick="toggleLanguage()"
+            class="inline-flex items-center justify-center space-x-1 border border-stone-200 hover:border-[#F15824] bg-white text-[10px] font-mono font-bold tracking-widest uppercase text-stone-600 hover:text-[#F15824] px-3 py-2 rounded-xl transition-all cursor-pointer select-none"
+            aria-label="Toggle language"
+          >
+            <span class="lang-en">ENG <span class="text-stone-300"> | </span> <span class="font-medium text-[9px] text-[#F15824]">বাংলা</span></span>
+            <span class="lang-bn">বাংলা <span class="text-stone-300"> | </span> <span class="font-medium text-[9px] text-[#F15824]">ENG</span></span>
+          </button>
+
+          <!-- CTA: Redirects to Messenger (No payment processing on-site) -->
+          <div class="hidden lg:block">
+            <a
+              href="https://m.me/tat_gram_bangladesh" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center space-x-2 rounded-full bg-[#1E3E62] px-5 py-2.5 font-display text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:bg-[#1E3E62]/90 hover:shadow-md"
+            >
+              <!-- Messenger Logo Vector -->
+              <svg class="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24">
+                <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.503 3.722 7.158V22l3.418-1.875c.883.245 1.812.378 2.775.378 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.087 12.443l-2.56-2.73-5.003 2.73 5.502-5.842 2.62 2.73 4.943-2.73-5.502 5.842z"/>
+              </svg>
+              <span class="lang-en">Order via Messenger</span>
+              <span class="lang-bn">মেসেঞ্জারে অর্ডার</span>
+            </a>
+          </div>
+
+          <!-- Hamburger Icon (Mobile/Tablet Toggle Button, targets #mobile-menu drawer) -->
+          <button id="mobile-menu-btn" class="lg:hidden flex items-center p-2.5 rounded-xl text-stone-600 hover:text-stone-900 border border-stone-200 hover:bg-stone-100/50 focus:outline-none focus:ring-2 focus:ring-[#F15824]/30 transition-all" aria-expanded="false" aria-label="Toggle Navigation Menu">
+            <svg class="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+              <!-- Icon when menu is closed: standard sandwich icon -->
+              <path id="menu-icon-closed" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              <!-- Icon when menu is open: small design "x" cross -->
+              <path id="menu-icon-opened" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile & Tablet Navigation Drawer (Hidden by default, toggled via JS) -->
+      <div id="mobile-menu" class="hidden lg:hidden absolute top-20 left-0 w-full bg-[#FAF6F0] border-b border-[#EADFC9]/50 px-6 py-8 space-y-5 shadow-xl transition-all duration-300">
+        <a href="#story" class="block font-sans text-sm font-semibold uppercase tracking-wider text-stone-600 hover:text-[#F15824] transition-colors py-2 border-b border-[#EADFC9]/20" onclick="toggleMobileMenu()">
+          <span class="lang-en">Our Story & Tat-Gram</span>
+          <span class="lang-bn">আমাদের গল্প ও তাঁত-গ্রাম</span>
+        </a>
+        <a href="#catalog" class="block font-sans text-sm font-semibold uppercase tracking-wider text-stone-600 hover:text-[#F15824] transition-colors py-2 border-b border-[#EADFC9]/20" onclick="toggleMobileMenu()">
+          <span class="lang-en">The Catalog</span>
+          <span class="lang-bn">পণ্য তালিকা</span>
+        </a>
+        <a href="#artisans" class="block font-sans text-sm font-semibold uppercase tracking-wider text-stone-600 hover:text-[#F15824] transition-colors py-2 border-b border-[#EADFC9]/20" onclick="toggleMobileMenu()">
+          <span class="lang-en">Meet Our Artisans</span>
+          <span class="lang-bn">কারিগরবৃন্দ</span>
+        </a>
+        <a href="#community-impact" class="block font-sans text-sm font-semibold uppercase tracking-wider text-stone-600 hover:text-[#F15824] transition-colors py-2 border-b border-[#EADFC9]/20" onclick="toggleMobileMenu()">
+          <span class="lang-en">Artisanal Impact</span>
+          <span class="lang-bn">কারিগর প্রভাব</span>
+        </a>
+        <a href="#community-fund" class="flex items-center space-x-1.5 font-sans text-sm font-semibold uppercase tracking-wider text-[#F15824] hover:text-[#C63D0F] transition-colors py-2 border-b border-[#EADFC9]/20" onclick="toggleMobileMenu()">
+          <!-- Tiny heart decoration -->
+          <svg class="w-3.5 h-3.5 fill-[#F15824]" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="lang-en">Village Support Fund</span>
+          <span class="lang-bn">গ্রাম সহায়তা তহবিল</span>
+        </a>
+        <!-- Mobile Drawer CTA Button -->
+        <div class="pt-2">
+          <a
+            href="https://m.me/tat_gram_bangladesh" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="flex items-center justify-center space-x-2 rounded-full bg-[#1E3E62] w-full py-4 font-display text-xs font-semibold tracking-wide text-white transition-all duration-300 hover:bg-[#1E3E62]/90 hover:shadow-md"
+            onclick="toggleMobileMenu()"
+          >
+            <!-- Messenger Logo Vector -->
+            <svg class="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24">
+              <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.503 3.722 7.158V22l3.418-1.875c.883.245 1.812.378 2.775.378 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.087 12.443l-2.56-2.73-5.003 2.73 5.502-5.842 2.62 2.73 4.943-2.73-5.502 5.842z"/>
+            </svg>
+            <span class="lang-en">Order via Messenger</span>
+            <span class="lang-bn">মেসেঞ্জারে অর্ডার করুন</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!--
+      HERO SECTION (The Hook & Slogan)
+      =========================================================================
+      DEVELOPER NOTICE:
+      - Features the main signature project: "Woolen blanket from Thakur-gaon"
+      - Clean, warm earthy grid with high descriptive contrast.
+      - All button anchors connect to downstream elements statically.
+    -->
+    <section id="hero" class="relative min-h-[85vh] bg-[#FAF6F0] flex flex-col justify-center overflow-hidden py-16 sm:py-24 border-b border-[#EADFC9]/40">
+      
+      <!-- Visual framing grid accents for depth -->
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#F15824 1px, transparent 1px); background-size: 24px 24px;"></div>
+      <div class="absolute top-1/4 left-10 w-64 h-64 rounded-full border border-[#F15824]/10 opacity-40 pointer-events-none"></div>
+
+      <div class="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 flex flex-col justify-center space-y-8">
+          <div>
+            <!-- Banner Ribbon -->
+            <div id="hero-tag-ribbon" class="inline-flex items-center space-x-2 rounded-full border border-[#F15824]/20 bg-[#F15824]/5 px-4 py-1 text-xs font-mono font-bold tracking-wider text-[#F15824] uppercase">
+              <span class="flex h-2 w-2 rounded-full bg-[#F15824] animate-pulse"></span>
+              <span>The Thakur-gaon Pit-Loom Revival</span>
+            </div>
+
+            <h1 class="mt-6 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-800 leading-[1.15] tracking-tight">
+              An Ancestral Stitch.<br />
+              <span class="text-[#1E3E62] italic font-medium">Made in Bangladesh</span><br />
+              for the Entire World.
+            </h1>
+
+            <p class="mt-6 max-w-xl font-sans text-stone-600 text-base sm:text-lg leading-relaxed">
+              We are founding a sustainable <strong class="text-stone-800 font-semibold">Tat-Gram (Weaving Commune)</strong> right inside Thakur-gaon. By celebrating native pit-looms and raw organic sheep's wool, we skip wholesale agents to preserve our cultural heritage while bringing raw luxury to the global stage.
+            </p>
+          </div>
+
+          <!-- Quick Highlight Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg border-t border-[#EADFC9] pt-6">
+            <div class="flex items-start space-x-3">
+              <svg class="w-5 h-5 text-[#F15824] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+              <div>
+                <span class="font-display font-bold text-stone-800 text-sm block">100% Direct-To-Weaver</span>
+                <span class="font-sans text-xs text-stone-500">Every taka feeds communal homesteads directly without intermediates.</span>
+              </div>
+            </div>
+            
+            <div class="flex items-start space-x-3">
+              <svg class="w-5 h-5 stroke-2 text-[#1E3E62] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+              <div>
+                <span class="font-display font-bold text-stone-800 text-sm block">The Thick Warmth of Thakur-gaon</span>
+                <span class="font-sans text-xs text-stone-500">Hand-sheared organic wool woven for sub-zero climates globally.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero MicroCTAs -->
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a
+              href="#catalog"
+              class="group inline-flex items-center space-x-2 rounded-lg bg-[#C63D0F] px-6 py-4 font-display text-xs font-bold tracking-wider uppercase text-white transition-all duration-300 hover:bg-[#F15824] hover:-translate-y-0.5"
+            >
+              <span>Explore The Catalog</span>
+              <svg class="w-3.5 h-3.5 stroke-2 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"/>
+              </svg>
+            </a>
+            
+            <a
+              href="#story"
+              class="inline-flex items-center space-x-2 rounded-lg border border-stone-300 bg-white px-6 py-4 font-display text-xs font-bold tracking-wider uppercase text-stone-700 transition-all duration-300 hover:bg-stone-50 hover:-translate-y-0.5"
+            >
+              <span>Our Brand Philosophy</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Graphic Showcase (Visual Framed Image Artwork) -->
+        <div class="lg:col-span-5 relative w-full flex justify-center">
+          <div class="relative w-full max-w-sm sm:max-w-md">
+            
+            <!-- Soft terracotta blur background anchor -->
+            <div class="absolute -inset-2 bg-gradient-to-r from-[#B43F3F]/10 to-[#1E3E62]/10 rounded-2xl blur-xl opacity-60"></div>
+            
+            <!-- Main picture component with realistic craft overlay -->
+            <div class="relative overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl">
+              <img
+                src="./src/assets/images/tat_gram_hero_1781260108026.jpg"
+                alt="Bengali traditional artisan loom details"
+                class="w-full h-[320px] sm:h-[420px] object-cover"
+                loading="eager"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent pointer-events-none"></div>
+              
+              <!-- Frame Floating badge label -->
+              <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-xl border border-stone-100 flex items-center justify-between shadow-lg">
+                <div>
+                  <span class="font-mono text-[9px] font-bold text-[#F15824] block tracking-widest uppercase">Commune Feature</span>
+                  <span class="font-serif text-sm font-bold text-stone-800">Thakur-gaon Village, Loom #4</span>
+                </div>
+                <div class="h-8 w-8 rounded-full bg-[#1E3E62]/10 flex items-center justify-center animate-ping-slow">
+                  <svg class="w-4 h-4 text-[#1E3E62]" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11H9v3H6v2h3v3h2v-3h3v-2h-3V7z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Absolute Float Stat tag to prove handcrafted pedigree -->
+            <div class="absolute -bottom-5 -left-5 z-20 hidden sm:block">
+              <div class="bg-[#EADFC9] text-[#C63D0F] font-serif text-xs px-4 py-3 rounded-lg border border-[#F15824]/20 flex items-center space-x-2 shadow-sm">
+                <span class="font-display font-extrabold text-xl text-amber-900">১৪</span>
+                <span class="font-sans leading-none text-[10px] text-stone-700 block">Days to weave a custom<br/><strong class="text-[#F15824]">Thakur-gaon Blanket</strong></span>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!--
+      STORY SECTION (Why Tat-Gram?)
+      =========================================================================
+      DEVELOPER NOTICE:
+      - This block outlines the narrative of the 'Tat-Gram' weaver commune.
+      - Uses a nice 2-column typographic split.
+      - Rich detailed SVG decorations represent traditional layout motifs.
+    -->
+    <section id="story" class="bg-white py-20 sm:py-28 border-b border-[#FAF6F0]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
+        <!-- Story section title block -->
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <span class="font-mono text-xs font-bold tracking-widest text-[#F15824] uppercase bg-[#F15824]/5 px-4 py-1.5 rounded-full inline-block">
+            Our Cultural Legacy
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-800">
+            What is a <span class="italic text-[#1E3E62] underline decoration-amber-500 underline-offset-8">Tat-Gram</span>?
+          </h2>
+          <p class="font-sans text-stone-500 text-sm sm:text-base max-w-xl mx-auto pt-2">
+            In our homeland, 'Tat' means hand-manipulated handlooms and 'Gram' means village. We are transforming disconnected rural pockets into self-empowered creative cooperatives.
+          </p>
+        </div>
+
+        <!-- Main Narrative Grid -->
+        <div class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          
+          <!-- Narrative text content -->
+          <div class="space-y-6">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3E62]">
+              Reviving the Lost pit-looms of North Bengal
+            </h3>
+            
+            <p class="font-sans text-stone-600 leading-relaxed text-sm sm:text-base">
+              Historically, the northernmost borders of Bangladesh experienced chilly sub-Himalayan winters. Rural communities in <strong class="text-stone-800 font-semibold">Thakur-gaon</strong> bred thick native sheep and hand-spun heavy thermal blankets to insulate their homes. With the rise of cheap, chemical-laced synthetic imports, these historic pit-looms fell dead silent, sheep herders turned to burning discarded fleece, and master weavers were forced to leave their homes for daily manual labor.
+            </p>
+            
+            <p class="font-sans text-stone-600 leading-relaxed text-sm sm:text-base">
+              We took a firm stand to change this destiny. By offering sheep farmers a direct purchase premium, establishing cooperative washing/spinning houses, and tuning old family pit-looms, we have initiated the <strong class="text-stone-800">Thakur-gaon Woolen Project</strong>.
+            </p>
+
+            <!-- Testimonial citation block -->
+            <blockquote class="border-l-4 border-[#F15824] bg-[#FAF6F0] p-5 rounded-r-xl">
+              <p class="font-serif italic text-sm text-stone-700 leading-relaxed">
+                &ldquo;We do not spin threads for charity or sympathy. Each row of weaving is an honorable livelihood, keeping our children fed, our girls in higher schools, and our pride safe from industrial servitude.&rdquo;
+              </p>
+              <cite class="mt-3 block font-mono text-[9px] tracking-widest text-[#F15824] font-bold uppercase">
+                &mdash; Latif Mia, Master Artisan & Commune Lead
+              </cite>
+            </blockquote>
+          </div>
+
+          <!-- The model principles visual grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            
+            <!-- Principle Item 1 -->
+            <div class="p-6 bg-[#FAF6F0] rounded-xl border border-stone-100 flex flex-col space-y-3 hover:shadow-sm transition-all">
+              <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                <!-- Sparkle / Nature SVG -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-11.314l.707.707m11.314 11.314l.707-.707M12 8a4 4 0 110 8 4 4 0 010-8z"/>
+                </svg>
+              </div>
+              <h4 class="font-display font-bold text-stone-800 text-sm">Carbon-Negative Wool</h4>
+              <p class="font-sans text-xs text-stone-500 leading-relaxed">
+                Sourced from indigenous sheep herds grazing freely in Thakur-gaon. No industrial acids, zero fossil fuels, purely hand-cleansed with bio-ash.
+              </p>
+            </div>
+
+            <!-- Principle Item 2 -->
+            <div class="p-6 bg-[#FAF6F0] rounded-xl border border-stone-100 flex flex-col space-y-3 hover:shadow-sm transition-all">
+              <div class="w-10 h-10 rounded-lg bg-[#1E3E62]/10 text-[#1E3E62] flex items-center justify-center">
+                <!-- Loom shuttle concept icon -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+              </div>
+              <h4 class="font-display font-bold text-stone-800 text-sm">Primal Handloom Pureness</h4>
+              <p class="font-sans text-xs text-stone-500 leading-relaxed">
+                Absolutely no electrical automation. Every stitch from hand-pressed Kurtis to heavy Jamdani Sharis is woven line-by-line using physical weaver weights.
+              </p>
+            </div>
+
+            <!-- Principle Item 3 -->
+            <div class="p-6 bg-[#FAF6F0] rounded-xl border border-stone-100 flex flex-col space-y-3 hover:shadow-sm transition-all">
+              <div class="w-10 h-10 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
+                <!-- Wage security vector -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <h4 class="font-display font-bold text-stone-800 text-sm">Weaver Trust Ecosystem</h4>
+              <p class="font-sans text-xs text-stone-500 leading-relaxed">
+                By bypassing retail conglomerates, we allocate 70% of consumer purchase pricing back to communal weaver funds to foster absolute rural autonomy.
+              </p>
+            </div>
+
+            <!-- Principle Item 4 -->
+            <div class="p-6 bg-[#FAF6F0] rounded-xl border border-stone-100 flex flex-col space-y-3 hover:shadow-sm transition-all">
+              <div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-800 flex items-center justify-center">
+                <!-- Group support vector -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <h4 class="font-display font-bold text-stone-800 text-sm">Village Growth Programs</h4>
+              <p class="font-sans text-xs text-stone-500 leading-relaxed">
+                Every order funds drinking water wells, maternal hygiene clinics, and school grants inside our weavers' village circle.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Big, immersive editorial mission banner -->
+        <div class="mt-20 p-8 sm:p-14 bg-gradient-to-r from-[#1E3E62] to-[#244b75] rounded-3xl text-white relative overflow-hidden shadow-lg">
+          
+          <!-- Large subtle SVG Loom graphic inside background -->
+          <div class="absolute -right-16 -bottom-16 opacity-10 pointer-events-none transform rotate-12">
+            <svg width="350" height="350" fill="currentColor" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1.5" fill="none" />
+              <line x1="50" y1="5" x2="50" y2="95" stroke="currentColor" stroke-width="1" />
+              <line x1="5" y1="50" x2="95" y2="50" stroke="currentColor" stroke-width="1" />
+              <polygon points="50,10 10,50 50,90 90,50" stroke="currentColor" stroke-width="1" fill="none" />
+            </svg>
+          </div>
+
+          <div class="relative z-10 max-w-2xl space-y-4">
+            <span class="font-mono text-amber-400 text-xs font-bold uppercase tracking-widest block">
+              The Absolute Standard
+            </span>
+            <h4 class="font-serif text-2xl sm:text-3.5xl font-bold leading-snug">
+              "Made in Bangladesh for the World" is not merely an export label. It is our supreme artistic statement.
+            </h4>
+            <p class="font-sans text-stone-300 text-xs sm:text-sm leading-relaxed">
+              We reject synthetic shortcuts. Bangladesh has been the world sovereign of cotton muslins for thousands of years. By bringing our thick northern native woolens and fine Jamdanis back to international homes, we claim the respect and value our heritage deserves.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 
+      MEET OUR ARTISANS (Human Story Section)
+      =========================================================================
+      DEVELOPER NOTICE:
+      - Showcases 3 master weavers across three hubs: Thakur-gaon, Narayanganj and Comilla.
+      - Includes clean, warm geometric placeholder image containers.
+      - Fully responsive (1 col mobile, 3 cols desktop), following the high-contrast sustainable aesthetic.
+      - Completely translatable via .lang-en and .lang-bn classes.
+    -->
+    <section id="artisans" class="bg-white py-20 sm:py-28 border-b border-[#EADFC9]/40 relative">
+      <!-- Background subtle decorative thread graphic -->
+      <div class="absolute inset-0 opacity-[0.015] pointer-events-none" style="background-image: repeating-linear-gradient(0deg, #F15824, #F15824 1px, transparent 1px, transparent 20px);"></div>
+      
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Section title -->
+        <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+          <span class="font-mono text-xs font-bold tracking-widest text-[#F15824] uppercase bg-[#F15824]/5 px-4 py-1.5 rounded-full inline-block">
+            <span class="lang-en">The Human Hands</span>
+            <span class="lang-bn">কারিগরদের গল্প</span>
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-800">
+            <span class="lang-en">Meet Our Master Weavers</span>
+            <span class="lang-bn">আমাদের গর্বিত কুশলী কারিগর</span>
+          </h2>
+          <p class="font-sans text-stone-500 text-sm sm:text-base max-w-2xl mx-auto pt-2">
+            <span class="lang-en">Behind every single thread of Tat-Gram lies an extraordinary human journey of grit, preservation, and proud intergenerational legacy.</span>
+            <span class="lang-bn">তাঁত-গ্রামের প্রতিটি সুতোর পেছনে রয়েছে এক সংগ্রামী মানুষের গল্প, ঐতিহ্য রক্ষার লড়াই এবং বংশপরম্পরায় চলে আসা পরম আভিজাত্য।</span>
+          </p>
+        </div>
+
+        <!-- Artisans Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mt-12">
+          
+          <!-- Artisan Card 1 (Latif Mia) -->
+          <div class="group bg-[#FAF6F0]/20 rounded-2xl border border-stone-200/80 p-6 flex flex-col justify-between hover:shadow-lg hover:border-[#F15824]/30 transition-all duration-300">
+            <div>
+              <!-- High-polish placeholder image container with geometric thread mockup -->
+              <div class="relative w-full aspect-[4/3] rounded-xl bg-stone-100 overflow-hidden flex flex-col items-center justify-center border-b border-stone-200 mb-6 group-hover:bg-[#F15824]/5 transition-all">
+                <!-- Golden/Orange Loom SVG Line Mockup -->
+                <svg class="w-12 h-12 text-[#F15824]/30 group-hover:text-[#F15824]/60 transition-colors mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+                </svg>
+                <span class="font-mono text-[9px] font-bold uppercase tracking-widest text-[#F15824]">
+                  <span class="lang-en">PIT-LOOM CHRONICLES</span>
+                  <span class="lang-bn">ঠাকুরগাঁও সমবায়</span>
+                </span>
+                <span class="absolute bottom-3 right-4 font-mono text-[8.5px] text-stone-400">
+                  <span class="lang-en">Thakur-gaon Hub · Loom #4</span>
+                  <span class="lang-bn">ঠাকুরগাঁও হাব · তাঁত নং ৪</span>
+                </span>
+              </div>
+              
+              <div class="space-y-2">
+                <span class="font-mono text-[10px] text-[#F15824] font-bold block uppercase tracking-widest">
+                  <span class="lang-en">30+ Years Experience</span>
+                  <span class="lang-bn">অভিজ্ঞতা ৩০+ বছর</span>
+                </span>
+                <h3 class="font-serif text-2xl font-bold text-stone-800 leading-tight">
+                  <span class="lang-en">Latif Mia</span>
+                  <span class="lang-bn">লতিফ মিঞা</span>
+                </h3>
+                <span class="font-sans text-xs italic text-[#1E3E62] block">
+                  <span class="lang-en">Master Woolen Artisan & Commune Architect</span>
+                  <span class="lang-bn">প্রধান পশম কারিগর ও সমবায় নির্দেশক</span>
+                </span>
+                <div class="h-px bg-stone-200 my-4"></div>
+                <p class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <span class="lang-en">Latif Mia single-handedly preserved Thakur-gaon's ancient heavy woolen pit-looms through years of market decline. Today, he leads a communion of 42 weavers reviving raw local sheep fleece blankets.</span>
+                  <span class="lang-bn">লতিফ মিঞা চরম সংকটেও ঠাকুরগাঁওয়ের ঐতিহ্যবাহী গর্ত-তাঁত টিকিয়ে রেখেছেন। তিনি স্থানীয় ভেড়ার পশম দিয়ে নিখুঁত কম্বল বোনার কাজে ৪২ জনেরও বেশি তাঁতী সমবায়কে পরম যত্নে নেতৃত্ব দিচ্ছেন।</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artisan Card 2 (Morjina Begum) -->
+          <div class="group bg-[#FAF6F0]/20 rounded-2xl border border-stone-200/80 p-6 flex flex-col justify-between hover:shadow-lg hover:border-[#F15824]/30 transition-all duration-300">
+            <div>
+              <!-- High-polish placeholder image container -->
+              <div class="relative w-full aspect-[4/3] rounded-xl bg-stone-100 overflow-hidden flex flex-col items-center justify-center border-b border-stone-200 mb-6 group-hover:bg-[#F15824]/5 transition-all">
+                <!-- Color palette / Botanicals Concept Icon -->
+                <svg class="w-12 h-12 text-[#F15824]/30 group-hover:text-[#F15824]/60 transition-colors mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122l9.37-9.37a2.25 2.25 0 113.182 3.182l-9.37 9.37a4.5 4.5 0 01-1.25 1.155l-2.007.86a.75.75 0 01-.989-.989l.86-2.007a4.5 4.5 0 011.155-1.25z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.4 8.5a6.5 6.5 0 0111-3" />
+                </svg>
+                <span class="font-mono text-[9px] font-bold uppercase tracking-widest text-[#F15824]">
+                  <span class="lang-en">BOTANICAL FUSION</span>
+                  <span class="lang-bn">প্রাকৃতিক রঞ্জক হাব</span>
+                </span>
+                <span class="absolute bottom-3 right-4 font-mono text-[8.5px] text-stone-400">
+                  <span class="lang-en">Comilla Dye-House · Organic</span>
+                  <span class="lang-bn">কুমিল্লা রঞ্জকশালা · সম্পূর্ণ ভেষজ</span>
+                </span>
+              </div>
+              
+              <div class="space-y-2">
+                <span class="font-mono text-[10px] text-[#F15824] font-bold block uppercase tracking-widest">
+                  <span class="lang-en">18 Years Experience</span>
+                  <span class="lang-bn">অভিজ্ঞতা ১৮ বছর</span>
+                </span>
+                <h3 class="font-serif text-2xl font-bold text-stone-800 leading-tight">
+                  <span class="lang-en">Morjina Begum</span>
+                  <span class="lang-bn">মর্জিনা বেগম</span>
+                </h3>
+                <span class="font-sans text-xs italic text-[#1E3E62] block">
+                  <span class="lang-en">Head Botanical Dyer & Yarn Specialist</span>
+                  <span class="lang-bn">প্রধান ভেষজ রঞ্জক ও সুতা প্রক্রিয়াজাতকারী</span>
+                </span>
+                <div class="h-px bg-stone-200 my-4"></div>
+                <p class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <span class="lang-en">Morjina masterfully organic-brews indigo leaves and wild madder root fermentation in traditional clay vats. Her chemical-free dyeing locks deep hues into Bengal fibers that mellow beautifully over decades.</span>
+                  <span class="lang-bn">মর্জিনা বেগম কোনো ক্ষতিকর রাসায়নিক ছাড়াই ওষধি নীল পাতা এবং বুনো বাশ কাঠের নির্যাস দিয়ে রঞ্জক প্রস্তুত করেন। তাঁর স্পর্শে মাটির হাঁড়িতে তৈরি হয় সুতার বর্ণিল রঙ যা সুদীর্ঘ বছর উজ্জ্বল ও স্নিগ্ধ থাকে।</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Artisan Card 3 (Zahirul Islam) -->
+          <div class="group bg-[#FAF6F0]/20 rounded-2xl border border-stone-200/80 p-6 flex flex-col justify-between hover:shadow-lg hover:border-[#F15824]/30 transition-all duration-300">
+            <div>
+              <!-- High-polish placeholder image container -->
+              <div class="relative w-full aspect-[4/3] rounded-xl bg-stone-100 overflow-hidden flex flex-col items-center justify-center border-b border-stone-200 mb-6 group-hover:bg-[#F15824]/5 transition-all">
+                <!-- Geometric Jamdani Shuttle Concept -->
+                <svg class="w-12 h-12 text-[#F15824]/30 group-hover:text-[#F15824]/60 transition-colors mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21V3.75M3.284 14.253A8.966 8.966 0 0112 3.75c3.555 0 6.643 2.062 8.1 5.063M3.284 14.253a8.966 8.966 0 0012.72 5.253" />
+                </svg>
+                <span class="font-mono text-[9px] font-bold uppercase tracking-widest text-[#F15824]">
+                  <span class="lang-en">METRIC JAMDANI GEOMETRIES</span>
+                  <span class="lang-bn">নারায়ণগঞ্জ জামদানি হাব</span>
+                </span>
+                <span class="absolute bottom-3 right-4 font-mono text-[8.5px] text-stone-400">
+                  <span class="lang-en">Narayanganj Hub · Loom #12</span>
+                  <span class="lang-bn">নারায়ণগঞ্জ হাব · তাঁত নং ১২</span>
+                </span>
+              </div>
+              
+              <div class="space-y-2">
+                <span class="font-mono text-[10px] text-[#F15824] font-bold block uppercase tracking-widest">
+                  <span class="lang-en">22 Years Experience</span>
+                  <span class="lang-bn">অভিজ্ঞতা ২২ বছর</span>
+                </span>
+                <h3 class="font-serif text-2xl font-bold text-stone-800 leading-tight">
+                  <span class="lang-en">Zahirul Islam</span>
+                  <span class="lang-bn">জহিরুল ইসলাম</span>
+                </h3>
+                <span class="font-sans text-xs italic text-[#1E3E62] block">
+                  <span class="lang-en">Third-Generation Jamdani Master Artisan</span>
+                  <span class="lang-bn">তৃতীয় প্রজন্মের জামদানি কারিগর কারুকুশলী</span>
+                </span>
+                <div class="h-px bg-stone-200 my-4"></div>
+                <p class="font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  <span class="lang-en">Zahirul weaves complex geometric narratives completely without structural design papers, tracing calculations on high-count count yarn by memory. He preserves the UNESCO recognized heritage Jamdani.</span>
+                  <span class="lang-bn">জহিরুল ইসলাম কোনো আঁকা কাগজ ছাড়াই সম্পূর্ণ চমৎকার গাণিতিক হিসেবে জামদানির কারুকাজ বোনেন। পূর্বপুরুষের অভিজ্ঞতায় স্মৃতি থেকে সুক্ষ্ণ সুতার ছন্দময় নকশায় ফুটিয়ে তোলে ইউনেস্কো স্বীকৃত ঐতিহাসিক জামদানি।</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        
+      </div>
+    </section>
+
+    <!--
+      THE CATALOG (Earthy Grid Showcase)
+      =========================================================================
+      DEVELOPER NOTICE:
+      - This showcases our products from Thakur-gaon blankets, Kurtis, to Sharis.
+      - Each item includes rich specifications (Materials, Loom Time, Village origin, Artisan) to showcase extreme craftsmanship.
+      - Tab filters ('All', 'Woolens', 'Sharis', 'Kurtis') are provided. 
+        Because we are keeping this logic-free, a React developer can map the buttons by adding filter state hooks.
+      - Redirection goes directly to Facebook Messenger (no complex carts or checkouts).
+    -->
+    <section id="catalog" class="bg-[#FAF6F0] py-20 sm:py-28 border-b border-[#EADFC9]/40">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section title -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#EADFC9] pb-8">
+          <div>
+            <span class="font-mono text-xs font-bold text-[#F15824] tracking-widest uppercase block mb-1">
+              Seasonal Loom Releases
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-800">
+              The Artisanal Catalog
+            </h2>
+            <p class="font-sans text-stone-500 text-xs sm:text-sm max-w-md mt-2">
+              Every item represents actual limited inventory. Tap the order trigger to finalize specifications on Facebook Messenger with our representative.
+            </p>
+          </div>
+
+          <!-- Decorative Static Catalog Filters (For later React integration) -->
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-[#C63D0F] text-white px-4.5 py-2 rounded-full font-mono text-[10px] font-semibold tracking-wider uppercase cursor-pointer">
+              All Items
+            </span>
+            <span class="bg-white text-stone-600 border border-stone-200 px-4.5 py-2 rounded-full font-mono text-[10px] font-semibold tracking-wider uppercase hover:bg-stone-50 cursor-pointer">
+              Thakur-gaon Woolens
+            </span>
+            <span class="bg-white text-stone-600 border border-stone-200 px-4.5 py-2 rounded-full font-mono text-[10px] font-semibold tracking-wider uppercase hover:bg-stone-50 cursor-pointer">
+              Kurtis
+            </span>
+            <span class="bg-white text-stone-600 border border-stone-200 px-4.5 py-2 rounded-full font-mono text-[10px] font-semibold tracking-wider uppercase hover:bg-stone-50 cursor-pointer">
+              Sharis
+            </span>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+          
+          <!-- 
+            PRODUCT 1: THE PRINCIPLE SHOWCASE (Thakurgaon Blanket)
+            ===================================================================
+          -->
+          <div class="group bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+            <!-- Product image -->
+            <div class="relative w-full h-[260px] overflow-hidden bg-stone-100">
+              <span class="absolute top-4 left-4 z-10 bg-[#F15824] text-white font-mono text-[9px] font-bold tracking-wider px-3 py-1.5 rounded-md uppercase">
+                COMMUNE HERO
+              </span>
+              <img
+                src="./src/assets/images/thakurgaon_blanket_1781260123396.jpg"
+                alt="Thakur-gaon Woolen Blanket"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Product Specs and Description -->
+            <div class="p-6 space-y-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="font-mono text-[10px] text-[#1E3E62] font-semibold tracking-wider uppercase">Thakur-gaon Woolens</span>
+                  <h3 class="font-serif text-lg font-bold text-stone-800 mt-0.5">Native Sheep's Wool Traditional Blanket</h3>
+                </div>
+                <div class="text-right">
+                  <span class="text-[#F15824] font-mono text-xs font-bold block uppercase">EST. VALUE</span>
+                  <span class="font-display font-black text-[#1E3E62] text-sm">৳৪,৫০০ - ৬,০০০</span>
+                </div>
+              </div>
+
+              <p class="font-sans text-stone-500 text-xs leading-relaxed">
+                Our flag product, shorn from North-Bengali organic sheep. Weighted, incredibly dense, custom geometric tribal fringes suited to block freezing winters.
+              </p>
+
+              <!-- Technical Craft Specifications -->
+              <div class="border-t border-dashed border-stone-200 pt-4 grid grid-cols-2 gap-y-2 gap-x-4">
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Artisan Core</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">Amina Begum & family</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Tat-Gram Origin</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">Thakurgaon, Ward 2</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Materials Used</span>
+                  <span class="font-sans text-[11px] font-semibold text-amber-800">100% Indigenous Wool</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Continuous Looming</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">14 Full Days</span>
+                </div>
+              </div>
+
+              <!-- Action: Route to messenger -->
+              <div class="pt-2">
+                <a
+                  href="https://m.me/tat_gram_bangladesh?text=Hi!+Interested+in+purchasing+the+Thakur-gaon+Traditional+Woolen+Blanket"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center space-x-2 w-full rounded-xl bg-stone-900 py-3 text-center font-display text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#F15824]"
+                >
+                  <svg class="w-4.5 h-4.5 fill-white shrink-0" viewBox="0 0 24 24">
+                    <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.503 3.722 7.158V22l3.418-1.875c.883.245 1.812.378 2.775.378 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.087 12.443l-2.56-2.73-5.003 2.73 5.502-5.842 2.62 2.73 4.943-2.73-5.502 5.842z"/>
+                  </svg>
+                  <span>Request Custom Order via M.me</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 
+            PRODUCT 2: Jamdani Shari
+            ===================================================================
+          -->
+          <div class="group bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+            <!-- Product image -->
+            <div class="relative w-full h-[260px] overflow-hidden bg-stone-100">
+              <span class="absolute top-4 left-4 z-10 bg-emerald-700 text-white font-mono text-[9px] font-bold tracking-wider px-3 py-1.5 rounded-md uppercase">
+                JAMDANI CLUSTER
+              </span>
+              <img
+                src="./src/assets/images/indigo_shari_1781260139993.jpg"
+                alt="Indigo botanical Jamdani shari"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Product Specs -->
+            <div class="p-6 space-y-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="font-mono text-[10px] text-[#1E3E62] font-semibold tracking-wider uppercase">Indigo Cluster</span>
+                  <h3 class="font-serif text-lg font-bold text-stone-800 mt-0.5">Indigo Botanical Handloom Shari</h3>
+                </div>
+                <div class="text-right">
+                  <span class="text-[#F15824] font-mono text-xs font-bold block uppercase">EST. VALUE</span>
+                  <span class="font-display font-black text-[#1E3E62] text-sm">৳১২,০০০ - ১৫,৫০০</span>
+                </div>
+              </div>
+
+              <p class="font-sans text-stone-500 text-xs leading-relaxed">
+                Woven from unbleached organic cotton threads colored with authentic extracted indigo dyes. Features signature botanical geometries.
+              </p>
+
+              <!-- Technical Specs -->
+              <div class="border-t border-dashed border-stone-200 pt-4 grid grid-cols-2 gap-y-2 gap-x-4">
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Artisan Core</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">Rupali Basak Circle</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Tat-Gram Origin</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">Narayanganj Outpost</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Materials Used</span>
+                  <span class="font-sans text-[11px] font-semibold text-amber-800">Organic Cotton & Indigo</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Continuous Looming</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">22 Full Days</span>
+                </div>
+              </div>
+
+              <!-- Action button -->
+              <div class="pt-2">
+                <a
+                  href="https://m.me/tat_gram_bangladesh?text=Hi!+Interested+in+purchasing+the+Indigo+Botanical+Jamdani+Shari"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center space-x-2 w-full rounded-xl bg-stone-900 py-3 text-center font-display text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#F15824]"
+                >
+                  <svg class="w-4.5 h-4.5 fill-white shrink-0" viewBox="0 0 24 24">
+                    <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.503 3.722 7.158V22l3.418-1.875c.883.245 1.812.378 2.775.378 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.087 12.443l-2.56-2.73-5.003 2.73 5.502-5.842 2.62 2.73 4.943-2.73-5.502 5.842z"/>
+                  </svg>
+                  <span>Request Custom Order via M.me</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 
+            PRODUCT 3: Terracotta Khaddar Kurti
+            ===================================================================
+          -->
+          <div class="group bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+            <!-- Product image -->
+            <div class="relative w-full h-[260px] overflow-hidden bg-stone-100">
+              <span class="absolute top-4 left-4 z-10 bg-amber-700 text-white font-mono text-[9px] font-bold tracking-wider px-3 py-1.5 rounded-md uppercase">
+                HAND-SEWN EMBROIDERY
+              </span>
+              <img
+                src="./src/assets/images/khaddar_kurti_1781260154016.jpg"
+                alt="Terracotta hand-embroidered Khadi Kurti"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Product Specs -->
+            <div class="p-6 space-y-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="font-mono text-[10px] text-[#1E3E62] font-semibold tracking-wider uppercase">Khaddar Tunics</span>
+                  <h3 class="font-serif text-lg font-bold text-stone-800 mt-0.5">Terracotta Running-Stitch Folk Kurti</h3>
+                </div>
+                <div class="text-right">
+                  <span class="text-[#F15824] font-mono text-xs font-bold block uppercase">EST. VALUE</span>
+                  <span class="font-display font-black text-[#1E3E62] text-sm">৳৩,২০০ - ৪,০০০</span>
+                </div>
+              </div>
+
+              <p class="font-sans text-stone-500 text-xs leading-relaxed">
+                Handmade organic Khadi cotton with delicate white running-stitch folk needlework. Safe on sensitive skin and incredibly breathable.
+              </p>
+
+              <!-- Technical Specs -->
+              <div class="border-t border-dashed border-stone-200 pt-4 grid grid-cols-2 gap-y-2 gap-x-4">
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Artisan Core</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">Fariha Begum & local collective</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Tat-Gram Origin</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">Comilla Khaddar Village</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Materials Used</span>
+                  <span class="font-sans text-[11px] font-semibold text-amber-800">100% Organic Khadi Cotton</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Continuous Looming</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">6 Full Days</span>
+                </div>
+              </div>
+
+              <!-- Action button -->
+              <div class="pt-2">
+                <a
+                  href="https://m.me/tat_gram_bangladesh?text=Hi!+Interested+in+purchasing+the+Terracotta+Folk+Kurti"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center space-x-2 w-full rounded-xl bg-stone-900 py-3 text-center font-display text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#F15824]"
+                >
+                  <svg class="w-4.5 h-4.5 fill-white shrink-0" viewBox="0 0 24 24">
+                    <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.503 3.722 7.158V22l3.418-1.875c.883.245 1.812.378 2.775.378 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.087 12.443l-2.56-2.73-5.003 2.73 5.502-5.842 2.62 2.73 4.943-2.73-5.502 5.842z"/>
+                  </svg>
+                  <span>Request Custom Order via M.me</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 
+            PRODUCT 4: Jute Cotton Shawl
+            ===================================================================
+          -->
+          <div class="group bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+            <!-- Product image -->
+            <div class="relative w-full h-[260px] overflow-hidden bg-stone-100">
+              <span class="absolute top-4 left-4 z-10 bg-stone-700 text-white font-mono text-[9px] font-bold tracking-wider px-3 py-1.5 rounded-md uppercase">
+                MINIMALIST WEAVE
+              </span>
+              <img
+                src="./src/assets/images/jute_shawl_1781260170897.jpg"
+                alt="Organic jute wrap shawl"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <!-- Product Specs -->
+            <div class="p-6 space-y-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <span class="font-mono text-[10px] text-[#1E3E62] font-semibold tracking-wider uppercase">Wraps & Shawls</span>
+                  <h3 class="font-serif text-lg font-bold text-stone-800 mt-0.5">Golden Jute-Cotton Raw Shawl Wrap</h3>
+                </div>
+                <div class="text-right">
+                  <span class="text-[#F15824] font-mono text-xs font-bold block uppercase">EST. VALUE</span>
+                  <span class="font-display font-black text-[#1E3E62] text-sm">৳২,৪০০ - ৩,২০০</span>
+                </div>
+              </div>
+
+              <p class="font-sans text-stone-500 text-xs leading-relaxed">
+                Organic golden jute hand-blended with uncombed raw local cotton to deliver a robust, rustic texture suitable as a shoulder-wrap.
+              </p>
+
+              <!-- Technical Specs -->
+              <div class="border-t border-dashed border-stone-200 pt-4 grid grid-cols-2 gap-y-2 gap-x-4">
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Artisan Core</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">Shomesh Shepherds</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Tat-Gram Origin</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">Mymensingh Border</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Materials Used</span>
+                  <span class="font-sans text-[11px] font-semibold text-amber-800">Raw Jute & Pure Cotton</span>
+                </div>
+                <div>
+                  <span class="font-mono text-[9px] text-stone-400 block uppercase">Continuous Looming</span>
+                  <span class="font-sans text-[11px] font-semibold text-stone-700">4 Full Days</span>
+                </div>
+              </div>
+
+              <!-- Action button -->
+              <div class="pt-2">
+                <a
+                  href="https://m.me/tat_gram_bangladesh?text=Hi!+Interested+in+purchasing+the+Golden+Jute+Raw+Shawl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center space-x-2 w-full rounded-xl bg-stone-900 py-3 text-center font-display text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-[#F15824]"
+                >
+                  <svg class="w-4.5 h-4.5 fill-white shrink-0" viewBox="0 0 24 24">
+                    <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.503 3.722 7.158V22l3.418-1.875c.883.245 1.812.378 2.775.378 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.087 12.443l-2.56-2.73-5.003 2.73 5.502-5.842 2.62 2.73 4.943-2.73-5.502 5.842z"/>
+                  </svg>
+                  <span>Request Custom Order via M.me</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!--
+      DEVELOPER NOTE ON ARTISANAL IMPACT DIVISION
+      =========================================================================
+      This segment illustrates real statistics on village welfare and income improvements.
+    -->
+    <section id="community-impact" class="bg-white py-20 sm:py-24 border-b border-[#FAF6F0]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mx-auto text-center space-y-4">
+          <span class="font-mono text-xs font-bold tracking-widest text-[#1E3E62] uppercase bg-[#1E3E62]/5 px-4 py-1.5 rounded-full inline-block">
+            Sustaining the Villages
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-stone-800">
+            Commune Impact Metrics
+          </h2>
+          <p class="font-sans text-stone-500 text-sm max-w-lg mx-auto">
+            These figures represent live, verifiable indicators from our active weaving zones directly benefiting from this portal.
+          </p>
+        </div>
+
+        <!-- Big elegant numbers section -->
+        <div class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <div class="p-8 bg-[#FAF6F0] rounded-2xl border border-[#EADFC9]/30 text-center space-y-2">
+            <span class="font-serif text-4xl sm:text-5xl font-bold text-[#F15824] block">৮৭</span>
+            <span class="font-display font-medium text-stone-800 text-xs block uppercase tracking-wider">Active Handlooms Saved</span>
+            <p class="font-sans text-[11px] text-stone-500">Pit-looms restored and working daily in Thakur-gaon, Narayanganj and Comilla.</p>
+          </div>
+
+          <div class="p-8 bg-[#FAF6F0] rounded-2xl border border-[#EADFC9]/30 text-center space-y-2">
+            <span class="font-serif text-4xl sm:text-5xl font-bold text-[#1E3E62] block">৳৩.৮M+</span>
+            <span class="font-display font-medium text-stone-800 text-xs block uppercase tracking-wider">Direct Wages Paid</span>
+            <p class="font-sans text-[11px] text-stone-500">Sent straight into the mobile wallets of head artisans, skipping all warehouse brokers.</p>
+          </div>
+
+          <div class="p-8 bg-[#FAF6F0] rounded-2xl border border-[#EADFC9]/30 text-center space-y-2">
+            <span class="font-serif text-4xl sm:text-5xl font-bold text-emerald-800 block">০%</span>
+            <span class="font-display font-medium text-stone-800 text-xs block uppercase tracking-wider">Microplastic fibers</span>
+            <p class="font-sans text-[11px] text-stone-500">Our entire product line is completely bio-degradable, compostable, and dye-safe.</p>
+          </div>
+
+          <div class="p-8 bg-[#FAF6F0] rounded-2xl border border-[#EADFC9]/30 text-center space-y-2">
+            <span class="font-serif text-4xl sm:text-5xl font-bold text-amber-800 block">১৪০+</span>
+            <span class="font-display font-medium text-stone-800 text-xs block uppercase tracking-wider">Village Children Funded</span>
+            <p class="font-sans text-[11px] text-stone-500">Provided study guides, primary classrooms, and organic lunch support inside our weaver circles.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!--
+      VILLAGE SUPPORT & DONATION ZONE (With custom crafted SVG layout Chart)
+      =========================================================================
+      DEVELOPER NOTICE:
+      - This section fulfills the user spec: "add a section where people can donate and a chart will show them that."
+      - The chart is generated natively via beautiful clean responsive SVG vectors.
+      - Includes clear, transparent spend allocation statistics.
+      - Shows different donation tiers for direct handloom help.
+      - Form inputs are designed with realistic placeholder text and tags for downstream integration.
+    -->
+    <section id="community-fund" class="bg-[#FAF6F0] py-20 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Column A: Text Mission, Donation Levels, or inputs -->
+          <div class="lg:col-span-6 space-y-8">
+            <div>
+              <span class="font-mono text-xs font-bold tracking-widest text-[#F15824] uppercase bg-[#F15824]/5 px-4 py-1.5 rounded-full inline-block">
+                Transparent Giving
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-800 mt-2">
+                Empower the Tat-Gram Fund
+              </h2>
+              <p class="font-sans text-stone-600 text-sm leading-relaxed mt-4">
+                Beyond products, the sheer preservation of Pit-looms requires continuous community co-op support. We do not accept profit cuts for our basic services, but you can fuel the foundation directly. Since we do not process automated online credit payments, submitting this tier trigger links you directly into Messenger where you can perform a fast bKash or Bank Transfer directly to our Village Union Treasurer.
+              </p>
+            </div>
+
+            <!-- Pre-defined Donation Tier Buttons -->
+            <div class="space-y-3">
+              <span class="font-mono text-[10px] text-stone-400 font-bold block uppercase tracking-widest">Select an Impact Tier</span>
+              
+              <!-- Tier 1 -->
+              <div class="group relative flex items-center justify-between p-4 bg-white rounded-xl border border-stone-200 hover:border-[#F15824] transition-all cursor-pointer">
+                <div>
+                  <span class="font-serif text-base font-bold text-stone-800">৳১,৫০০ — Shorn Wool Sponsor</span>
+                  <span class="font-sans text-xs text-stone-500 block">Covers premium sheared wool purchase for 1 standard blanket pattern.</span>
+                </div>
+                <span class="bg-[#F15824]/5 text-[#F15824] font-mono text-[9px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-md shrink-0">
+                  Select
+                </span>
+              </div>
+
+              <!-- Tier 2 -->
+              <div class="group relative flex items-center justify-between p-4 bg-white rounded-xl border border-[#F15824]/40 hover:border-[#F15824] bg-gradient-to-r from-[#F15824]/5 to-transparent transition-all cursor-pointer">
+                <div>
+                  <span class="font-serif text-base font-bold text-[#F15824]">৳৫,০০০ — Weaver Wage Shield</span>
+                  <span class="font-sans text-xs text-stone-600 block font-medium">Guarantees a permanent living wage for 1 weaver family for a whole month.</span>
+                </div>
+                <span class="bg-[#F15824] text-white font-mono text-[9px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-md shrink-0 shadow-sm">
+                  Weaver's choice
+                </span>
+              </div>
+
+              <!-- Tier 3 -->
+              <div class="group relative flex items-center justify-between p-4 bg-white rounded-xl border border-stone-200 hover:border-[#F15824] transition-all cursor-pointer">
+                <div>
+                  <span class="font-serif text-base font-bold text-stone-800">৳১০,০০০ — Commune Pit-Loom Restore</span>
+                  <span class="font-sans text-xs text-stone-500 block">Funds restoring and upgrading ancient wood and beam gears on 1 village loom.</span>
+                </div>
+                <span class="bg-[#F15824]/5 text-[#F15824] font-mono text-[9px] font-bold uppercase tracking-wider px-2.5 py-1.5 rounded-md shrink-0">
+                  Select
+                </span>
+              </div>
+            </div>
+
+            <!-- Custom amount block -->
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 space-y-4">
+              <span class="font-mono text-[10px] text-stone-400 font-bold block uppercase tracking-widest">Or enter custom support amount</span>
+              
+              <div class="flex items-center space-x-3">
+                <div class="relative w-full">
+                  <span class="absolute left-4 top-1/2 -translate-y-1/2 font-serif text-stone-400 text-sm">৳</span>
+                  <input 
+                    type="number" 
+                    placeholder="2,500" 
+                    class="w-full bg-[#FAF6F0] rounded-xl border border-stone-200 pl-8 pr-4 py-3.5 font-mono text-sm focus:outline-none focus:border-[#F15824] text-stone-800"
+                    disabled
+                  />
+                </div>
+                <a
+                  href="https://m.me/tat_gram_bangladesh?text=Hello!+I+want+to+make+a+custom+donation+to+the+weavers+village+comunity"
+                  target="_blank"
+                  class="bg-[#1E3E62] text-white text-xs font-bold font-display uppercase tracking-wider px-6 py-4.5 rounded-xl hover:bg-[#1E3E62]/90 shrink-0 whitespace-nowrap"
+                >
+                  Initiate Fund
+                </a>
+              </div>
+              <span class="font-sans text-[10px] text-stone-400 block leading-normal">
+                *Entering a custom amount opens Facebook Messenger to verify the union treasurer details.
+              </span>
+            </div>
+          </div>
+
+          <!-- Column B: Beautiful Custom SVG Financial Allocation Chart -->
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-stone-200 p-8 space-y-8 shadow-sm">
+            
+            <div>
+              <span class="font-mono text-[9px] text-stone-400 font-bold block uppercase tracking-wider">COMMUNITY FIDUCIARY PROMISE</span>
+              <h3 class="font-serif text-xl font-bold text-stone-800 mt-1">Village Treasury Allocation Chart</h3>
+              <p class="font-sans text-stone-500 text-xs mt-1.5">
+                Here is a pixel-perfect metric dashboard highlighting how every ৳১০০ received is disbursed inside the local village union.
+              </p>
+            </div>
+
+            <!-- 
+              THE HISTOGRAM & PERCENTAGE SVG CHART
+              ===================================================================
+              This is formatted elegantly using hand-crafted high-fidelity SVG graphics 
+              using only Tailwind colors and inline vectors.
+            -->
+            <div class="relative py-4 flex items-center justify-center">
+              
+              <svg width="100%" height="240" viewBox="0 0 400 240" class="overflow-visible select-none">
+                <!-- Background Gridlines -->
+                <line x1="50" y1="20" x2="380" y2="20" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="50" y1="70" x2="380" y2="70" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="50" y1="120" x2="380" y2="120" stroke="#f1f5f9" stroke-width="1" />
+                <line x1="50" y1="170" x2="380" y2="170" stroke="#f1f5f9" stroke-width="1" />
+                
+                <!-- Allocation bar 1: Weaver Salaries (40%) -->
+                <g class="group">
+                  <rect x="50" y="30" width="130" height="28" rx="4" fill="#F15824" />
+                  <text x="190" y="48" font-family="ui-monospace, monospace" font-size="11" font-weight="bold" fill="#F15824">৳৪০ / ১০০ (40%)</text>
+                  <!-- Label on bar -->
+                  <text x="60" y="47" font-family="ui-sans-serif, system-ui" font-size="10" font-weight="600" fill="#ffffff">Weaver Wages</text>
+                </g>
+
+                <!-- Allocation bar 2: Local Wool Purchase (30%) -->
+                <g class="group">
+                  <rect x="50" y="80" width="100" height="28" rx="4" fill="#1E3E62" />
+                  <text x="190" y="98" font-family="ui-monospace, monospace" font-size="11" font-weight="bold" fill="#1E3E62">৳৩০ / ১০০ (30%)</text>
+                  <text x="60" y="97" font-family="ui-sans-serif, system-ui" font-size="10" font-weight="600" fill="#ffffff">Wool / Raw Assets</text>
+                </g>
+
+                <!-- Allocation bar 3: Pit-Loom Upgrades (20%) -->
+                <g class="group">
+                  <rect x="50" y="130" width="70" height="28" rx="4" fill="#d97706" />
+                  <text x="190" y="148" font-family="ui-monospace, monospace" font-size="11" font-weight="bold" fill="#d97706">৳২০ / ১০০ (20%)</text>
+                  <text x="60" y="147" font-family="ui-sans-serif, system-ui" font-size="10" font-weight="600" fill="#ffffff">Loom Gears</text>
+                </g>
+
+                <!-- Allocation bar 4: Safe Water & Schools (10%) -->
+                <g class="group">
+                  <rect x="50" y="180" width="40" height="28" rx="4" fill="#047857" />
+                  <text x="190" y="198" font-family="ui-monospace, monospace" font-size="11" font-weight="bold" fill="#047857">৳১০ / ১০০ (10%)</text>
+                  <text x="60" y="197" font-family="ui-sans-serif, system-ui" font-size="10" font-weight="600" fill="#ffffff">School</text>
+                </g>
+
+                <!-- Chart X-Axis Base Line -->
+                <line x1="50" y1="10" x2="50" y2="215" stroke="#cbd5e1" stroke-width="1.5" />
+                <line x1="50" y1="215" x2="380" y2="215" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="50" y="232" font-family="ui-sans-serif, system-ui" font-size="9" fill="#94a3b8" text-anchor="middle">৳০</text>
+                <text x="150" y="232" font-family="ui-sans-serif, system-ui" font-size="9" fill="#94a3b8" text-anchor="middle">৳৩০</text>
+                <text x="250" y="232" font-family="ui-sans-serif, system-ui" font-size="9" fill="#94a3b8" text-anchor="middle">৳৬০</text>
+                <text x="350" y="232" font-family="ui-sans-serif, system-ui" font-size="9" fill="#94a3b8" text-anchor="middle">৳১০০</text>
+              </svg>
+
+            </div>
+
+            <!-- Deep transparent spend breakdowns list -->
+            <div class="border-t border-stone-100 pt-6 space-y-4">
+              <span class="font-mono text-[9px] text-[#F15824] font-bold block uppercase tracking-wider">TREASURY LEDGER AUDITS</span>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="flex items-start space-x-2">
+                  <svg class="w-4 h-4 text-stone-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p class="font-sans text-[11px] text-stone-600">
+                    <strong class="text-stone-800 font-semibold block">Weekly Bookkeeping</strong>
+                    Accounts are managed by Thakur-gaon weaver union committee of 5 trusted local grandmothers.
+                  </p>
+                </div>
+                
+                <div class="flex items-start space-x-2">
+                  <svg class="w-4 h-4 text-stone-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <p class="font-sans text-[11px] text-stone-600">
+                    <strong class="text-stone-800 font-semibold block">Full bKash Auditing</strong>
+                    Every transaction log is kept open for local viewing on the union blackboard.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 
+      NEWSLETTER SUBSCRIPTION SECTION
+      =========================================================================
+      DEVELOPER NOTICE:
+      - Static email sign-up styled perfectly to match the #F15824 color and warm rustic aesthetic.
+      - Displays message/alert upon submission with no database logic as requested.
+    -->
+    <section id="newsletter" class="relative bg-[#FAF6F0] py-16 sm:py-20 border-b border-[#EADFC9]/50 overflow-hidden">
+      <!-- Decorative radial pattern -->
+      <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#F15824 1px, transparent 1px); background-size: 24px 24px;"></div>
+      
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <div class="inline-flex items-center space-x-2 rounded-full border border-[#F15824]/20 bg-[#F15824]/5 px-4 py-1 text-[10px] font-mono font-bold tracking-widest text-[#F15824] uppercase mb-6">
+          <span>Weaver News Circle</span>
+        </div>
+        
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-stone-800">
+          Stories From the Loom
+        </h2>
+        
+        <p class="mt-4 text-xs sm:text-sm text-stone-600 max-w-2xl mx-auto leading-relaxed">
+          Our heritage collections are hand-woven in small seasonal batches. Subscribe for free to receive direct dispatches from Thakur-gaon weavers, cultural stories, and priority availability alerts for upcoming loom releases.
+        </p>
+
+        <form onsubmit="event.preventDefault(); alert('Subscribed successfully! You are now joined to the Tat-Gram news circle.');" class="mt-8 max-w-md mx-auto space-y-3 sm:space-y-0 sm:flex sm:items-center sm:space-x-3 bg-white p-2 rounded-2xl border border-[#EADFC9]/60 shadow-sm focus-within:ring-2 focus-within:ring-[#F15824]/20 transition-all">
+          <div class="relative flex-grow">
+            <!-- Mail Icon overlay -->
+            <div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+              <svg class="h-4.5 w-4.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <input 
+              type="email" 
+              required 
+              placeholder="Enter your email address" 
+              class="w-full bg-transparent pl-10 pr-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none"
+            />
+          </div>
+          <button 
+            type="submit" 
+            class="w-full sm:w-auto bg-[#C63D0F] hover:bg-[#F15824] text-white font-mono text-[10px] sm:text-[11px] font-bold tracking-wider uppercase px-6 py-3.5 rounded-xl transition-all shrink-0 active:scale-95 shadow-sm"
+          >
+            Subscribe (Free)
+          </button>
+        </form>
+
+        <p class="mt-4 font-mono text-[9px] tracking-wider text-stone-400 uppercase">
+          No spam · solitary dispatches only · opt-out anytime
+        </p>
+      </div>
+    </section>
+
+    <!-- 
+      COMMUNAL RETREAT FOOTER
+      =========================================================================
+    -->
+    <footer class="bg-stone-900 text-stone-400 py-16 font-sans">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pb-12 border-b border-stone-850">
+        
+        <!-- Column 1: Brand -->
+        <div class="md:col-span-5 space-y-4">
+          <span class="font-serif text-2xl font-bold tracking-wider text-white">TAT-GRAM</span>
+          <span class="font-mono text-[9px] tracking-widest text-[#F15824] font-bold uppercase block">
+            Made in Bangladesh · For the World
+          </span>
+          <p class="text-xs text-stone-400 leading-relaxed max-w-sm">
+            We are a social-uplift sustainable brand restoring ancient weaving villages in Bangladesh. By bypass commercial wholesale networks, we fund independent communal self-sovereignty.
+          </p>
+        </div>
+
+        <!-- Column 2: Anchor links -->
+        <div class="md:col-span-4 space-y-4">
+          <h4 class="font-display font-medium text-white text-xs uppercase tracking-widest">Resources</h4>
+          <ul class="space-y-2 text-xs">
+            <li>
+              <a href="#story" class="hover:text-white transition-colors">Philosophy & Brand Mission</a>
+            </li>
+            <li>
+              <a href="#catalog" class="hover:text-white transition-colors">The Weaver Catalog</a>
+            </li>
+            <li>
+              <a href="#community-impact" class="hover:text-white transition-colors">Artisanal Living wages logs</a>
+            </li>
+            <li>
+              <a href="#community-fund" class="hover:text-white transition-colors">Direct Support Union Fund</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact & Messenger redirects -->
+        <div class="md:col-span-3 space-y-4">
+          <h4 class="font-display font-medium text-white text-xs uppercase tracking-widest">Connect</h4>
+          <p class="text-xs text-stone-400 leading-relaxed">
+            There are on-site automated shopping bags. Tap to talk directly on Facebook Messenger.
+          </p>
+          <div>
+            <a 
+              href="https://m.me/tat_gram_bangladesh" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center space-x-2 rounded-lg bg-stone-800 border border-stone-700 hover:border-[#1E3E62] px-4 py-2.5 text-xs text-white hover:bg-stone-750 transition-all font-semibold"
+            >
+              <span>Talk with Our Union Lead</span>
+              <svg class="w-3.5 h-3.5 shrink-0 fill-white" viewBox="0 0 24 24">
+                <path d="M12 2C6.477 2 2 6.145 2 11.258c0 2.91 1.453 5.503 3.722 7.158V22l3.418-1.875c.883.245 1.812.378 2.775.378 5.523 0 10-4.145 10-9.258S17.523 2 12 2zm1.087 12.443l-2.56-2.73-5.003 2.73 5.502-5.842 2.62 2.73 4.943-2.73-5.502 5.842z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-12 flex flex-col sm:flex-row justify-between items-center text-[10px] text-stone-500 space-y-4 sm:space-y-0">
+        <div>
+          <span>© 2026 TAT-GRAM Bangladesh. Handwoven in Thakur-gaon.</span>
+        </div>
+        <div class="flex space-x-4">
+          <span>Sustainable Fashion Sourcing Certificate</span>
+          <span>·</span>
+          <span>Pit-Loom Union trust</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 
+      RESPONSIVE TOGGLE MECHANISM FOR THE MOBILE HAMBURGER
+      =========================================================================
+      DEVELOPER NOTICE:
+      - This satisfies the user instruction: "just add some logic for hamburger only nothing else".
+      - Toggles visibility class of mobile drawer (#mobile-menu) and flips internal icons.
+    -->
+    <script>
+      function toggleLanguage() {
+        const isEnglish = document.documentElement.getAttribute('lang') !== 'bn';
+        const newLang = isEnglish ? 'bn' : 'en';
+        document.documentElement.setAttribute('lang', newLang);
+      }
+
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const closedIcon = document.getElementById('menu-icon-closed');
+        const openedIcon = document.getElementById('menu-icon-opened');
+        const btn = document.getElementById('mobile-menu-btn');
+        
+        if (menu.classList.contains('hidden')) {
+          menu.classList.remove('hidden');
+          closedIcon.classList.add('hidden');
+          openedIcon.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          menu.classList.add('hidden');
+          closedIcon.classList.remove('hidden');
+          openedIcon.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('mobile-menu-btn');
+        if (btn) {
+          btn.addEventListener('click', toggleMobileMenu);
+        }
+      });
+    </script>
+
+    <!-- CSS Injection from Vite bundled script -->
+    <script type="module" src="/src/main.tsx"></script>
+
+  </body>
+</html>

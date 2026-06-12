@@ -1,0 +1,6 @@
+{
+  "name": "Tat-Gram Artisans",
+  "description": "Artisanal Bengali handloom catalog and sustainable brand story from Bangladesh, featuring the Thakur-gaon woolen blanket.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
